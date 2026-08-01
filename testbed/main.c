@@ -1,37 +1,58 @@
-#include "app/linked_list_3.h"
+#include "app/doubly_linked_list.h"
 
 #include <stdlib.h>
 #include <stdio.h>
+
+static void _print_list_content(doubly_linked_list_t* list);
 
 int main(void) {
     printf("Testing linked list\n");
 
     // create list
-    linked_list_t list;
-    linked_list_create(&list);
+    doubly_linked_list_t list;
+    doubly_linked_list_create(&list);
 
-    // for now, insert manually some nodes
-    list.root = malloc(sizeof(node_t));
-    linked_list_node_init(list.root, "0 0 0");
+    // insert nodes
+    doubly_linked_list_add(&list, "first");
+    doubly_linked_list_add(&list, "second");
+    doubly_linked_list_add(&list, "third");
 
-    list.root->next[0] = malloc(sizeof(node_t));
-    linked_list_node_init(list.root->next[0], "1 0 0");
+    printf("List content:\n");
+    _print_list_content(&list);
 
-    // get the root node
-    node_t* root_node = linked_list_get(&list, (node_index_t){0, 0, 0});
-    printf("Root node information: %s\n", root_node->information);
+    // insert
+    doubly_linked_list_insert(&list, 1, "inserted after first");
 
-    // get the child node
-    node_t* child_node = linked_list_get(&list, (node_index_t){1, 0, 0});
-    printf("Child node information: %s\n", child_node->information);
+    printf("List content after insertion:\n");
+    _print_list_content(&list);
 
-    // change the information of the child node using linked_list_set
-    linked_list_set(&list, ((node_index_t){1, 0, 0}), "1 0 0 - after set");
-    child_node = linked_list_get(&list, (node_index_t){1, 0, 0});
-    printf("Updated child node information: %s\n", child_node->information);
+    // get node
+    dnode_t* node = doubly_linked_list_get(&list, 2);
+    printf("Retrieved node (it should be 'second') : %s\n", node->information);
+
+    // remove node
+    doubly_linked_list_remove(&list, 2);
+    
+    printf("List content after removal (it should be 'first', 'inserted after first', 'third'): \n");
+    _print_list_content(&list);
+
+    // add first
+    doubly_linked_list_addf(&list, "added first");
+    
+    printf("List content after adding first:\n");
+    _print_list_content(&list);
 
     // destroy list
-    linked_list_destroy(&list);
+    doubly_linked_list_destroy(&list);
     
     return 0;
+}
+
+static void _print_list_content(doubly_linked_list_t* list) {
+    dnode_t* cur = list->root;
+
+    while (cur) {
+        printf("  %s\n", cur->information);
+        cur = cur->next;
+    }
 }
