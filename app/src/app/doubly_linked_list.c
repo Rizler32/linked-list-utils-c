@@ -77,6 +77,7 @@ void doubly_linked_list_addf(doubly_linked_list_t* list, const char* information
 
     new->next = list->root;
     list->root->prev = new;
+    list->root = new;
 }
 
 void doubly_linked_list_insert(doubly_linked_list_t* list, int index, const char* information) {
