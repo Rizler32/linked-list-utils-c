@@ -1,31 +1,24 @@
-#include "app/sort.h"
+#include "app/str.h"
 
 #include <stdlib.h>
 #include <stdio.h>
 
 int main(void) {
-    printf("Testing Statistical Sort\n");
+    printf("Testing String\n");
 
-    const char src[] = {
-        1, 2, 4, 3, 2, 4, 5, 5, 5, 5, 2,
-        3, 7, 7, 8, 9, 5, 6, 8, 2, 6, 1, 
-    };
-    const int n = sizeof(src) / sizeof(char);
+    const char* text = "puttanazza troia impestata";
+    printf("Original: \"%s\"\n", text);
+    
+    char** words;
+    int count;
+    split_text_into_words(text, &words, &count);
 
-    char* dst = malloc(n * sizeof(char));
-
-    printf("Original bytes: ");
-    for (int i = 0; i < n; ++i)
-        printf(" %d,", src[i]);
-    printf("\n");
-    sort(dst, src, n);
-
-    printf("Sorted bytes: ");
-    for (int i = 0; i < n; ++i)
-        printf(" %d,", dst[i]);
-    printf("\n");
-
-    free(dst);
+    printf("Words found: %d\n", count);
+    for (int i = 0; i < count; ++i) {
+        printf("Word %d: %s\n", i + 1, words[i]);
+        free(words[i]);
+    }
+    free(words);
 
     return 0;
 }
