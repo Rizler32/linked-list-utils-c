@@ -34,6 +34,20 @@ void split_text_into_words(const char* text, char*** words, int* count) {
     *words = realloc(*words, (*count) * sizeof(char*)); // resize to actual count
 }
 
-void word_occurrences(const char** words, int count, char*** occurrences, int* occurrences_count) {
-    // TODO
+void word_occurrences(const char** words, int count, char*** occurrences, int* occurrences_count, int** occurrences_frequency) {
+    *occurrences = malloc(count * sizeof(char*)); // worst case
+    *occurrences_count = 0;
+    *occurrences_frequency = malloc(count * sizeof(int)); // worst case
+
+    for (int i = 0; i < count; ++i) {
+        int n = 0;
+        for (int j = i; j < count; ++j) {
+            if (strcmp((*occurrences)[i], (*occurrences[i])) == 0)
+                n++;
+        }
+
+        *occurrences_frequency[*occurrences_count] = n;
+        *occurrences[*occurrences_count] = strdup(words[i]);
+        (*occurrences_count)++;
+    }
 }
