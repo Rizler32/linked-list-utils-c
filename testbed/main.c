@@ -1,18 +1,39 @@
-#include "app/str.h"
+#include "app/linked_list_3.h"
 
 #include <stdlib.h>
 #include <stdio.h>
 
 int main(void) {
-    printf("Testing is_palindrome\n");
+    printf("Testing linked list\n");
 
-    const char* palindrome0 = "abbcbba";
-    const char* palindrome1 = "ab00ba";
-    const char* not_palindrome = "abcdef";
+    // create list
+    linked_list_t list;
+    linked_list_create(&list);
 
-    printf("is palindrome '%s': %s\n", palindrome0, is_palindrome(palindrome0) ? "true" : "false");
-    printf("is palindrome '%s': %s\n", palindrome1, is_palindrome(palindrome1) ? "true" : "false");
-    printf("is palindrome '%s': %s\n", not_palindrome, is_palindrome(not_palindrome) ? "true" : "false");
+    // for now, insert manually some nodes
+    const int X = 5;
+    const int Y = 9;
+    const int Z = 7;
+    node_t nodes[X][Y][Z];
+    
+    for (int x = 0; x < X; ++x) {
+        for (int y = 0; y < Y; ++y) {
+            for (int z = 0; z < Z; ++z) {
+                node_t* node = &nodes[x][y][z];
+                linked_list_node_init(node, "");
+                
+                node->next[0] = x + 1 < X ? &nodes[x + 1][y][z] : NULL;
+                node->next[1] = y + 1 < Y ? &nodes[x][y + 1][z] : NULL;
+                node->next[2] = z + 1 < Z ? &nodes[x][y][z + 1] : NULL;
+            }
+        }
+    }
 
+    list.root = &nodes[0][0][0];
+    
+    printf("Longest size: %u\n", linked_list_longest_side(&list));
+    
+    // don't destroy list: it's stack memory
+    
     return 0;
 }
