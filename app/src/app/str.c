@@ -17,7 +17,7 @@ void split_text_into_words(const char* text, char*** words, int* count) {
 
     int word_length = 1;
     for (char c = temp++[0]; c != '\0'; c = temp++[0], word_length++) {
-        if (c == ' ' || c == '\n' || c == '\t') {
+        if (c == ' ' || c == '\n' || c == '\t' || c == '.' || c == ';' || c == ',' || c == '-') {
             if (word_length == 1) {
                 word_length = 0; // così dopo il continue diventa 1
                 continue; // skip multiple spaces
