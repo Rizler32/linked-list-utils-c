@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 
 void split_text_into_words(const char* text, char*** words, int* count) {
     int len = strlen(text);
@@ -20,8 +21,9 @@ void split_text_into_words(const char* text, char*** words, int* count) {
             if (word_length == 0) continue; // skip multiple spaces
 
             // new word
+            word_length--; // decrementa per non contare lo spazio
             char* word = malloc(word_length * sizeof(char));
-            strncpy(word, temp - word_length, word_length);
+            strncpy(word, temp - word_length - 1, word_length);
             word[word_length] = '\0'; // null terminator
 
             (*words)[(*count)++] = word;
@@ -40,14 +42,23 @@ void word_occurrences(const char** words, int count, char*** occurrences, int* o
     *occurrences_frequency = malloc(count * sizeof(int)); // worst case
 
     for (int i = 0; i < count; ++i) {
+        bool already = false;
+        for (int j = 0; j < i; ++j) {
+            if (strcmp(words[i], words[j]) == 0) {
+                already = true;
+                break;
+            }
+        }
+        if (already) continue;
+
         int n = 0;
-        for (int j = i; j < count; ++j) {
-            if (strcmp((*occurrences)[i], (*occurrences[i])) == 0)
+        for (int j = i + 1; j < count; ++j) {
+            if (strcmp(words[i], words[j]) == 0)
                 n++;
         }
 
-        *occurrences_frequency[*occurrences_count] = n;
-        *occurrences[*occurrences_count] = strdup(words[i]);
+        (*occurrences_frequency)[*occurrences_count] = 1 + n;
+        (*occurrences)[*occurrences_count] = strdup(words[i]);
         (*occurrences_count)++;
     }
 }
