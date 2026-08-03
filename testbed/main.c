@@ -1,22 +1,19 @@
+#include "app/files.h"
 #include "app/str.h"
 
 #include <stdlib.h>
 #include <stdio.h>
 
 int main(void) {
-    printf("Testing String\n");
+    printf("Testing Files/String\n");
 
-    const char* text = "puttanazza troia impestata troia troia puttanazza";
-    printf("Original: \"%s\"\n", text);
-    
+    const char* filename = "test.txt";
+    const char* text;
+    read_file(filename, (char**)&text);
+
     char** words;
     int count;
     split_text_into_words(text, &words, &count);
-
-    printf("Words found: %d\n", count);
-    for (int i = 0; i < count; ++i) {
-        printf("Word %d: %s\n", i + 1, words[i]);
-    }
 
     // occurrences
     char** occurrences;
