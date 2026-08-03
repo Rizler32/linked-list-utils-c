@@ -65,3 +65,12 @@ void word_occurrences(const char** words, int count, char*** occurrences, int* o
         (*occurrences_count)++;
     }
 }
+
+bool _is_palindrome(const char* word, int a, int b) {
+    if (word[a] != word[b]) return false;
+    if (a < b) return _is_palindrome(word, a + 1, b - 1);
+}
+
+bool is_palindrome(const char* word) {
+    return _is_palindrome(word, 0, strlen(word) - 1);
+}
