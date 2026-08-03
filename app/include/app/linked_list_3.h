@@ -30,6 +30,8 @@ node_t* linked_list_get(linked_list_t* list, node_index_t index);
 void linked_list_insert(linked_list_t* list, node_index_t index, const char* information, node_move_t move);
 void linked_list_remove(linked_list_t* list, node_index_t index);
 
+int linked_list_longest_side(linked_list_t* list);
+
 #define linked_list_set(list, index, _information)                  \
     do {                                                            \
         linked_list_get(list, index)->information = _information;   \
