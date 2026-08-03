@@ -67,3 +67,33 @@ void linked_list_insert(linked_list_t* list, node_index_t index, const char* inf
 void linked_list_remove(linked_list_t* list, node_index_t index) {
     // TODO
 }
+
+int linked_list_longest_side(linked_list_t* list) {
+    node_t* cur = list->root;
+
+    int x = 0;
+    
+    while (cur) {
+        cur = cur->next[0];
+        x++;
+    }
+    cur = list->root;
+
+    int y = 0;
+
+    while (cur) {
+        cur = cur->next[1];
+        y++;
+    }
+    cur = list->root;
+
+    x = x > y ? x : y;
+    y = 0;
+    
+    while (cur) {
+        cur = cur->next[2];
+        y++;
+    }
+
+    return x > y ? x : y;
+}
