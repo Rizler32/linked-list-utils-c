@@ -1,53 +1,79 @@
-#include "app/mat.h"
+#include "app/binary_tree.h"
 
-#include <stdlib.h>
+#include <stddef.h>
 #include <stdio.h>
 
+#define leaf(_data) (node_t) { .data = (_data), .l = NULL, .r = NULL }
+
 int main(void) {
-    printf("Testing matrix\n");
+    printf("Testing binary tree\n");
 
-    // crea matrice
-    mati_t mat;
+    //         A
+    //       /   \
+    //      B     C
+    //     / \   / \
+    //    D   E F   G
 
-    enum { N = 4, M = 4 };
+    // create nodes
+    node_t a, b, c, d, e, f, g;
 
-    mat.n = N; mat.m = M;
+    { // init nodes
+        // a
+        a.data = "A";
+        a.l = &b;
+        a.r = &c;
 
-    int init[N][M] = {
-        { 1, 5, 1, 7 },
-        { 1, 5, 7, 1 },
-        { 7, 7, 5, 1 },
-        { 6, 5, 7, 1 },
-    };
-    
-    // allocazione dinamica come int**
-    int** v = malloc(sizeof(int*) * N);
-    if (!v) {
-        fprintf(stderr, "Out of memory\n");
-        return 1;
+        // b
+        b.data = "B";
+        b.l = &d;
+        b.r = &e;
+
+        // c
+        c.data = "C";
+        c.l = &f;
+        c.r = &g;
+
+        // d - e - f - g
+        d = leaf("D");
+        e = leaf("E");
+        f = leaf("F");
+        g = leaf("G");
     }
-    for (int i = 0; i < N; ++i) {
-        v[i] = malloc(sizeof(int) * M);
-        
-        // copia i valori dalla tabella di inizializzazione
-        for (int j = 0; j < M; ++j) {
-            v[i][j] = init[i][j];
-        }
-    }
 
-    // assegna alla struct
-    mat.v = v;
-    
-    // test mati_opposite_side_connection
-    int* connections;
-    int count;
-    mati_opposite_side_connection(&mat, MAT_SIDE_LEFT, &connections, &count);
-    
-    // print risultati
-    printf("Matrix connections:\n");
-    for (int i = 0; i < count; ++i) {
-        printf("  %i,\n", connections[i]);
-    }
+    // in-order
+    node_t** in;
+    int in_count;
+    inorder(&a, &in, &in_count);
+
+    // pre-order
+    node_t** pre;
+    int pre_count;
+    preorder(&a, &pre, &pre_count);
+
+    // post-order
+    node_t** post;
+    int post_count;
+    postorder(&a, &post, &post_count);
+
+    /* --- PRINT RESULTS --- */
+
+    // in-order
+    printf("\nIn-ordered:\n");
+    for (int i = 0; i < in_count; ++i)
+        printf("  %s,", (const char**)in[i]->data);
+    printf("\n");
+
+    // pre-order
+    printf("\nPre-ordered:\n");
+    for (int i = 0; i < pre_count; ++i)
+        printf("  %s,", (const char**)pre[i]->data);
+    printf("\n");
+
+    // post-order
+    printf("\nPost-ordered:\n");
+    for (int i = 0; i < post_count; ++i)
+        printf("  %s,", (const char**)post[i]->data);
+    printf("\n");
     
     return 0;
 }
