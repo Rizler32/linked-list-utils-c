@@ -3,7 +3,8 @@
 
 typedef struct mati_s {
     int** v;
-    int n, m;
+    int n; // numero di righe
+    int m; // numero di colonne
 } mati_t;
 
 typedef enum mat_side_e {
