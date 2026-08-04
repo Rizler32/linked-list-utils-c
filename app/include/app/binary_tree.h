@@ -7,8 +7,8 @@ typedef struct node_s {
     struct node_s* r;
 } node_t;
 
-void preorder(node_t* tree, node_t** ordered, int* count);
-void inorder(node_t* tree, node_t** ordered, int* count);
-void postorder(node_t* tree, node_t** ordered, int* count);
+void preorder(node_t* tree, node_t*** ordered, int* count);
+void inorder(node_t* tree, node_t*** ordered, int* count);
+void postorder(node_t* tree, node_t*** ordered, int* count);
 
 #endif // APP_BINARY_TREE_H_
