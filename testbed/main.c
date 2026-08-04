@@ -1,39 +1,53 @@
-#include "app/linked_list_3.h"
+#include "app/mat.h"
 
 #include <stdlib.h>
 #include <stdio.h>
 
 int main(void) {
-    printf("Testing linked list\n");
+    printf("Testing matrix\n");
 
-    // create list
-    linked_list_t list;
-    linked_list_create(&list);
+    // crea matrice
+    mati_t mat;
 
-    // for now, insert manually some nodes
-    const int X = 5;
-    const int Y = 9;
-    const int Z = 7;
-    node_t nodes[X][Y][Z];
+    enum { N = 4, M = 4 };
+
+    mat.n = N; mat.m = M;
+
+    int init[N][M] = {
+        { 1, 5, 1, 7 },
+        { 1, 5, 7, 1 },
+        { 7, 7, 5, 1 },
+        { 6, 5, 7, 1 },
+    };
     
-    for (int x = 0; x < X; ++x) {
-        for (int y = 0; y < Y; ++y) {
-            for (int z = 0; z < Z; ++z) {
-                node_t* node = &nodes[x][y][z];
-                linked_list_node_init(node, "");
-                
-                node->next[0] = x + 1 < X ? &nodes[x + 1][y][z] : NULL;
-                node->next[1] = y + 1 < Y ? &nodes[x][y + 1][z] : NULL;
-                node->next[2] = z + 1 < Z ? &nodes[x][y][z + 1] : NULL;
-            }
+    // allocazione dinamica come int**
+    int** v = malloc(sizeof(int*) * N);
+    if (!v) {
+        fprintf(stderr, "Out of memory\n");
+        return 1;
+    }
+    for (int i = 0; i < N; ++i) {
+        v[i] = malloc(sizeof(int) * M);
+        
+        // copia i valori dalla tabella di inizializzazione
+        for (int j = 0; j < M; ++j) {
+            v[i][j] = init[i][j];
         }
     }
 
-    list.root = &nodes[0][0][0];
+    // assegna alla struct
+    mat.v = v;
     
-    printf("Longest size: %u\n", linked_list_longest_side(&list));
+    // test mati_opposite_side_connection
+    int* connections;
+    int count;
+    mati_opposite_side_connection(&mat, MAT_SIDE_LEFT, &connections, &count);
     
-    // don't destroy list: it's stack memory
+    // print risultati
+    printf("Matrix connections:\n");
+    for (int i = 0; i < count; ++i) {
+        printf("  %i,\n", connections[i]);
+    }
     
     return 0;
 }
